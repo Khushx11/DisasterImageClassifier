@@ -2,7 +2,7 @@
 
 Khush Bhavin Maru · COMP6001 Computer Vision and Multimodal Machine Learning
 
-**Project timeline:** **2026 master’s capstone** at Adelaide University.
+**Project timeline:** **2026 master’s capstone** at Adelaide University (Australia).
 
 This project classifies whether an image in a disaster-related post is informative. It compares text-only and image-only baselines, concatenation, late fusion, and a custom availability-aware gated model. The gated model uses feature-wise fusion, explicit missing-input masks and auxiliary unimodal losses.
 
@@ -133,4 +133,4 @@ CrisisMMD by Firoj Alam, Ferda Ofli and Muhammad Imran, ICWSM 2018. QCRI lists t
 
 The visual feature extractor uses ResNet18 by Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun. The fusion design builds on gated multimodal units and modality dropout. [ResNet](https://arxiv.org/abs/1512.03385) · [Gated Multimodal Units](https://arxiv.org/abs/1702.01992) · [Torchvision weights and transforms](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html)
 
-The dashboard’s local model replay uses the original evidence on your own machine. [Adelaide University Academic Integrity Policy](https://adelaide.edu.au/about/policies/academic-integrity-policy/)
+The dashboard’s local model replay uses the original evidence on your own machine. [Adelaide University Academic Integrity Policy (Australia)](https://adelaide.edu.au/about/policies/academic-integrity-policy/)
