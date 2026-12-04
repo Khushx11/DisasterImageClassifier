@@ -61,7 +61,7 @@ The original full rerun reused the original raw downloads and rebuilt features a
 
 ## Credits and rights
 
-Coursework by Khush Bhavin Maru. Codex prepared the portfolio packaging, cleared saved notebook outputs and adapted the review cells to use aggregate evidence. Raw images, posts, per-row manifests and predictions, checkpoint weights, report and presentation files remain in the original project.
+Coursework by Khush Bhavin Maru. The portfolio packaging uses notebooks with cleared outputs and review cells adapted to aggregate evidence. Raw images, posts, per-row manifests and predictions, checkpoint weights, report and presentation files remain in the original project.
 
 CrisisMMD by Firoj Alam, Ferda Ofli and Muhammad Imran, ICWSM 2018. QCRI lists the dataset under CC BY-NC-SA 4.0. The dataset licence applies to dataset material. [CrisisMMD project](https://crisisnlp.qcri.org/crisismmd) · [Pinned QCRI mirror](https://huggingface.co/datasets/QCRI/CrisisMMD/tree/10a5626ba112ab9c50369c473a2062bcf205d708) · [Dataset licence](data/LICENSE_CrisisMMD.txt)
 
