@@ -1,10 +1,14 @@
-# Image informativeness in disaster posts
+# CrisisLens
 
 Khush Bhavin Maru · COMP6001 Computer Vision and Multimodal Machine Learning
 
 **Project timeline:** **2026 master’s capstone** at Adelaide University (Australia).
 
-This project classifies whether an image in a disaster-related post is informative. It compares text-only and image-only baselines, concatenation, late fusion, and a custom availability-aware gated model. The gated model uses feature-wise fusion, explicit missing-input masks and auxiliary unimodal losses.
+**Multimodal disaster-media triage for human review.** CrisisLens explores whether an image attached to a disaster-related post conveys useful visual information under the original CrisisMMD annotations. The public edition includes a local evidence dashboard, grouped holdout results and a separate seven-event transfer study.
+
+The archived late-fusion ensemble reached **0.8209 macro-F1** on 3,615 grouped test rows with matched captions. In a separate experiment, refitted linear late fusion reached **0.7651 mean event macro-F1** across seven held-out events. The dashboard supports research interpretation. Emergency-response use remains outside its scope.
+
+Start with [the recorded walkthrough](#quick-demo) or [run the dashboard locally](#interview-dashboard).
 
 
 ## How the models combine image and text
