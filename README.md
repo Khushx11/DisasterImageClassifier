@@ -1,5 +1,9 @@
 # CrisisLens
 
+<!-- hosted-project-site -->
+[Open the hosted project preview](https://khushx11.github.io/DisasterImageClassifier/) · GitHub Pages
+<!-- /hosted-project-site -->
+
 Khush Bhavin Maru · COMP6001 Computer Vision and Multimodal Machine Learning
 
 **Project timeline:** **2026 master’s capstone** at Adelaide University (Australia).
