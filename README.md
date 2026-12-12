@@ -1,7 +1,7 @@
 # CrisisLens
 
 <!-- hosted-project-site -->
-[Open the hosted project preview](https://khushx11-crisis-lens.vercel.app/) · Vercel
+[Open the hosted app](https://khushx11-crisis-lens.vercel.app/) · Original research dashboard · recorded evaluation
 <!-- /hosted-project-site -->
 
 Khush Bhavin Maru · COMP6001 Computer Vision and Multimodal Machine Learning
