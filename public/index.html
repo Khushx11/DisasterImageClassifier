@@ -1,28 +1,28 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Disaster Image Classifier</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<title>Disaster Image Classifier</title><link rel="stylesheet" href="/style.css"><script defer src="/model/ort.wasm.min.js"></script><script defer src="/classify.js"></script><script src="/app.js" defer></script></head>
 <body><header><div class="nav"><a class="brand" href="/">Disaster Image Classifier</a><nav aria-label="Workspace sections"><a href="#inference">Inference</a><a href="#benchmark">Evaluation</a></nav></div></header>
-<main><div class="hero"><div><p class="watch-label">CrisisMMD · archived evidence</p><h1>Disaster image informativeness</h1><p>Compare image-only and multimodal classifiers against the original image annotation task.</p><p class="watch-note">Research playback · no live incident feed</p></div><span id="mode" class="badge">Loading</span></div>
+<main><div class="hero"><div><p class="watch-label">CrisisMMD · browser inference</p><h1>Disaster image informativeness</h1><p>Compare image-only and multimodal classifiers against the original image annotation task.</p><p class="watch-note">Research playback · no live incident feed</p></div><span id="mode" class="badge">Loading</span></div>
 <p id="failure" role="alert" hidden></p>
 <div class="grid">
 <section class="panel" id="inference">
-<h2>Inspect a disaster post</h2><p id="offline">This viewer compares recorded test results. For image and caption inference, run the repository with the original capstone checkpoints.</p>
+<h2>Inspect a disaster post</h2><p id="offline">Your image and optional English caption stay on this device. The first run downloads about 57 MB. The small retrained model is separate from the original evaluation. The test pattern checks execution only.</p>
 <form id="form" hidden>
 <img id="preview" alt="Selected image for inference" hidden>
 <label for="image">Image file</label><input type="file" id="image" accept="image/jpeg,image/png,image/webp">
 <label for="caption">Accompanying text <small>optional</small></label><textarea id="caption" maxlength="1000" rows="3" placeholder="Describe the post or leave this empty"></textarea>
-<div class="actions"><button class="primary">Run comparison</button><button type="button" id="sample" hidden>Load local example</button></div>
+<div class="actions"><button class="primary">Run comparison</button><button type="button" id="sample" hidden>Use test pattern</button></div>
 <p id="status" role="status"></p>
 </form>
-<p class="note">Research demonstration. Model scores are uncalibrated and should not be used for emergency decisions.</p>
+<p class="note">Browser refit · 199 training and 60 test images. Macro-F1 on that subset was 0.766 for image only, 0.748 for late fusion and 0.677 for gated fusion. <a href="/model/NOTICE.txt">Model sources and licence</a></p><p class="note">Research demonstration. Model scores are uncalibrated and should not be used for emergency decisions.</p>
 </section>
-<section class="panel" id="benchmark"><div class="head"><h2>Held-out evaluation</h2><span class="badge" id="test-size"></span></div>
+<section class="panel" id="benchmark"><div class="head"><h2>Original study evaluation</h2><span class="badge" id="test-size"></span></div>
 <label for="condition">Input condition</label><select id="condition">
 <option value="clean">Image and matched text</option><option value="no_text">Image only</option><option value="no_image">Text only</option><option value="shuffled_text">Image and shuffled text</option></select>
 <p class="note">Mean macro-F1 across three seeds. Higher is better.</p>
 <div id="scores"></div>
 <p class="note" id="group-test"></p>
 </section>
-<section class="panel full" id="result" hidden><h2>Inference comparison</h2><p id="text-state"></p><div id="predictions" aria-live="polite"></div></section>
-<section class="panel full" id="protocol"><h2>Evaluation protocol</h2><p>Original per-event image labels, grouped duplicate-aware splits and checkpoint selection on validation macro-F1. Masking and shuffling are controlled stress tests on the same historical holdout.</p><p id="label-audit" class="note"></p></section>
+<section class="panel full" id="result" hidden><h2>Browser model scores</h2><p id="text-state"></p><div id="predictions" aria-live="polite"></div></section>
+<section class="panel full" id="protocol"><h2>Evaluation protocol</h2><p>For the original study, we used original per-event image labels, grouped duplicate-aware splits and checkpoint selection on validation macro-F1. Masking and shuffling are controlled stress tests on the same historical holdout.</p><p id="label-audit" class="note"></p></section>
 </div></main><footer class="project-credit">Portfolio credit · Khush Bhavin Maru</footer></body></html>

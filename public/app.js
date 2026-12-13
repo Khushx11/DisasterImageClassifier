@@ -50,7 +50,7 @@ function compare(report) {
   }));
 }
 function setUp(report) {
-  $('mode').textContent = report.live ? 'Verified local checkpoints' : 'Recorded evaluation';
+  $('mode').textContent = 'Browser model · separate study results';
   $('test-size').textContent = format.format(report.test_size) + ' test rows';
   $('label-audit').textContent = format.format(report.label_disagreements) + ' mirror-label disagreements were excluded from target selection.';
   const test = report.test;
@@ -59,26 +59,14 @@ function setUp(report) {
     score(test.permutation_p_two_sided) + '. The interval includes zero.';
   $('condition').addEventListener('change', () => compare(report));
   compare(report);
-  if (!report.live) return;
-  $('offline').hidden = true;
-  $('form').hidden = false;
-  if (typeof report.example_caption === 'string') {
-    $('sample').hidden = false;
-    $('sample').addEventListener('click', () => {
-      resetResult();
-      sample = true;
-      $('image').value = '';
-      $('caption').value = report.example_caption;
-      showImage('/example.jpg');
-    });
-  }
-}
-function imageBytes(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result.split(',')[1]);
-    reader.onerror = () => reject(new Error('Unable to read the image.'));
-    reader.readAsDataURL(file);
+  $('form').hidden=false;
+  $('sample').hidden=false;
+  $('sample').addEventListener('click',()=>{
+    resetResult();
+    sample=true;
+    $('image').value='';
+    $('caption').value='Sample geometric pattern for a technical check';
+    showImage('/pattern.png');
   });
 }
 $('image').addEventListener('change', () => {
@@ -103,19 +91,9 @@ $('form').addEventListener('submit', async event => {
   button.disabled = true;
   $('status').textContent = 'Running local models…';
   try {
-    const body = {text: $('caption').value};
-    if (sample) body.sample = true;
-    else {
-      const file = $('image').files[0];
-      if (!file) throw new Error('Choose an image or load the local example.');
-      body.image = await imageBytes(file);
-    }
-    const response = await fetch('/api/predict', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body),
-    });
-    const value = await response.json();
-    if (current !== version) return;
-    if (!response.ok) throw new Error(value.error);
+    const file=sample ? await fetch('/pattern.png').then(r=>r.blob()) : $('image').files[0];
+    const value=await scoreImage(file,$('caption').value);
+    if(current!==version)return;
     const cards = [
       ['Gated fusion', value.probability_informative],
       ['Late fusion', value.comparison.late_fusion],

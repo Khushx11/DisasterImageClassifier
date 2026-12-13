@@ -1,8 +1,18 @@
 # CrisisLens
 
 <!-- hosted-project-site -->
-[Open the hosted app](https://khushx11-crisis-lens.vercel.app/) · Original research dashboard · recorded evaluation
+[Open the hosted app](https://khushx11-crisis-lens.vercel.app/) · Browser inference and original evaluation
 <!-- /hosted-project-site -->
+
+### Browser experiment
+
+Select a photo and optional English caption or run the generated test pattern. Inference runs locally with ONNX Runtime Web 1.22.0. Initial model and runtime download is about 57 MB. The browser experiment uses a frozen ResNet18, hashed token counts, and smaller versions of the repository’s image, text and gated classifiers. Missing text is masked. The late-fusion score averages the two available probabilities or uses the image score alone.
+
+This is a separate refit using the original event-level image labels from CrisisMMD. With random seed 73, 200 training and 60 test examples were sampled from their respective mirror splits. Removing repeated tweet IDs or decoded images left 199 training and 60 test examples. On these 60 examples, macro-F1 was 0.7664 for image only, 0.7483 for late fusion and 0.6770 for gated fusion. The small test sample, preprocessing, splits and feature extraction differ from the full study below. These scores cannot establish real-world reliability. Avoid emergency or operational decisions.
+
+[Browser validation and model digest](public/model/validation.json) · [Attribution and noncommercial licence](public/model/NOTICE.txt)
+
+For a separate rebuild, install the repository requirements plus onnx 1.17.0 and onnxruntime 1.22.1. Run `python scripts/browser_inputs.py /path/to/browser-inputs` followed by `python refit_browser.py /path/to/browser-inputs`. The export checks the PyTorch and ONNX outputs with text present and masked. The original full study can still be reproduced separately.
 
 Khush Bhavin Maru · COMP6001 Computer Vision and Multimodal Machine Learning
 

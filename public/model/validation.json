@@ -1,0 +1,11 @@
+{
+  "training": 199,
+  "test": 60,
+  "test_positive": 28,
+  "macro_f1": {
+    "gated": 0.6770334928229665,
+    "late": 0.7482517482517483,
+    "image": 0.7664071190211346
+  },
+  "sha256": "f93d94d94ff61e22712462bf5bebb0401e3ee4448d8d6e965399b7a2e5c5dfa8"
+}

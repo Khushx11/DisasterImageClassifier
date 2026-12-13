@@ -1,0 +1,7 @@
+Research demonstration by Khush Bhavin Maru.
+The retrained comparison model uses a subset of CrisisMMD (Firoj Alam, Ferda Ofli and Muhammad Imran, ICWSM 2018), original image annotations and frozen ResNet18 features. This subset experiment differs from the original evaluation. No raw posts or original images are distributed here.
+https://crisisnlp.qcri.org/crisismmd
+https://huggingface.co/datasets/QCRI/CrisisMMD/tree/10a5626ba112ab9c50369c473a2062bcf205d708
+The hosted research model is for noncommercial use under CC BY-NC-SA 4.0. See LICENSE_CrisisMMD.txt.
+Torchvision ResNet18 IMAGENET1K_V1, see VISION-LICENSE.txt.
+ONNX Runtime Web 1.22.0 by Microsoft, see ONNX-LICENSE.txt.
